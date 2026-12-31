@@ -3,216 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Golden Bite | Restaurant</title>
+<title>Golden Bite | Premium Restaurant</title>
+<meta name="description" content="Discover delicious food at Golden Bite. Explore our menu and order your favorites.">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#101010;color:#fff;font-family:Poppins,sans-serif}
+:root{--gold:#d5ad60;--dark:#101010;--card:#191919}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:100;background:#101010ed;border-bottom:1px solid #292929}
+nav{max-width:1150px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Playfair Display';font-size:27px;color:var(--gold)}
+.navlinks{display:flex;gap:25px;font-size:13px}
+.navlinks a:hover{color:var(--gold)}
+.order{background:var(--gold);color:#111;padding:12px 20px;border-radius:5px;font-weight:600;border:0}
+.hero{min-height:570px;display:flex;align-items:center;background:linear-gradient(90deg,#101010 10%,#101010d9 48%,#10101044),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero-content{max-width:1150px;margin:auto;padding:70px 25px;width:100%}
+.tag{color:var(--gold);letter-spacing:4px;font-size:12px}
+h1{font-family:'Playfair Display';font-size:clamp(42px,7vw,75px);max-width:650px;margin:20px 0}
+.hero p{color:#ccc;max-width:480px;line-height:1.9;font-size:14px}
+.hero .order{display:inline-block;margin-top:30px}
+section{padding:85px 20px}
+.container{max-width:1150px;margin:auto}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title span{color:var(--gold);font-size:12px;letter-spacing:4px}
+.section-title h2{font-family:'Playfair Display';font-size:40px;margin-top:10px}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.filters button{background:#202020;color:white;border:1px solid #383838;padding:10px 22px;border-radius:30px}
+.filters button.active,.filters button:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.food-card{background:var(--card);border:1px solid #292929;border-radius:10px;overflow:hidden;transition:.3s}
+.food-card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.food-card img{width:100%;height:210px;object-fit:cover}
+.food-info{padding:20px}
+.food-info h3{font-family:'Playfair Display';font-size:21px}
+.food-info p{font-size:12px;color:#aaa;margin:10px 0 18px;line-height:1.7}
+.food-bottom{display:flex;align-items:center;justify-content:space-between}
+.price{color:var(--gold);font-weight:700}
+.small-btn{background:var(--gold);color:#111;border:0;padding:9px 13px;border-radius:4px;font-weight:600;font-size:12px}
+.about{background:#181818}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-grid img{width:100%;height:380px;object-fit:cover;border-radius:10px}
+.about-text h2{font-family:'Playfair Display';font-size:40px;margin:15px 0}
+.about-text p{color:#bbb;line-height:2;font-size:14px}
+.contact{text-align:center}
+.contact p{color:#bbb;margin:15px auto 25px}
+footer{background:#080808;text-align:center;padding:30px 15px;color:#888;font-size:12px;border-top:1px solid #292929}
+footer strong{color:var(--gold)}
+@media(max-width:800px){
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{grid-template-columns:1fr}
+ .navlinks{gap:12px;font-size:11px}
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #101010;
-  color: white;
-}
-
-header {
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #151515;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  color: #d5ad60;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-}
-
-nav a:hover {
-  color: #d5ad60;
-}
-
-.hero {
-  min-height: 520px;
-  padding: 100px 8%;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, #101010 15%, #101010bb),
-    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400");
-  background-size: cover;
-  background-position: center;
-}
-
-.hero-content {
-  max-width: 550px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  margin-bottom: 20px;
-}
-
-.hero h1 span {
-  color: #d5ad60;
-}
-
-.hero p {
-  color: #ddd;
-  line-height: 1.8;
-  margin-bottom: 25px;
-}
-
-.btn {
-  display: inline-block;
-  background: #d5ad60;
-  color: #111;
-  padding: 14px 25px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-section {
-  padding: 75px 8%;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.section-title h2 {
-  color: #d5ad60;
-  font-size: 34px;
-  margin-bottom: 10px;
-}
-
-.filters {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-
-.filters button {
-  background: #252525;
-  color: white;
-  border: 1px solid #555;
-  padding: 10px 20px;
-  border-radius: 20px;
-  cursor: pointer;
-}
-
-.filters button.active,
-.filters button:hover {
-  background: #d5ad60;
-  color: #111;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-}
-
-.food-card {
-  background: #1d1d1d;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: .3s;
-}
-
-.food-card:hover {
-  transform: translateY(-6px);
-}
-
-.food-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-
-.food-info {
-  padding: 20px;
-}
-
-.food-info h3 {
-  margin-bottom: 10px;
-}
-
-.food-info p {
-  color: #bbb;
-  margin-bottom: 15px;
-}
-
-.price {
-  color: #d5ad60;
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.about {
-  background: #191919;
-  text-align: center;
-  line-height: 2;
-}
-
-.about p {
-  max-width: 650px;
-  margin: auto;
-  color: #ccc;
-}
-
-.contact {
-  text-align: center;
-}
-
-.contact p {
-  color: #ccc;
-  margin: 15px 0 25px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #080808;
-  color: #999;
-}
-
-@media(max-width: 650px) {
-  header {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  nav a {
-    margin: 0 7px;
-    font-size: 13px;
-  }
-
-  .hero {
-    min-height: 430px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
+@media(max-width:520px){
+ nav{flex-wrap:wrap;gap:15px}
+ .navlinks{order:3;width:100%;justify-content:center}
+ .menu-grid{grid-template-columns:1fr}
+ .hero{min-height:500px}
+ section{padding:60px 16px}
+ .section-title h2{font-size:32px}
 }
 </style>
 </head>
@@ -220,120 +73,143 @@ footer {
 <body>
 
 <header>
-  <div class="logo">GOLDEN BITE</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#menu">Menu</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<nav>
+<a class="logo" href="#">GOLDEN BITE.</a>
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+<a href="#menu" class="order">Order Now</a>
+</nav>
 </header>
 
-<div class="hero" id="home">
-  <div class="hero-content">
-    <h1>Enjoy The <span>Best Food</span></h1>
-    <p>
-      Delicious food, fresh ingredients and
-      unforgettable moments. Welcome to Golden Bite.
-    </p>
-    <a href="#menu" class="btn">Explore Menu</a>
-  </div>
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<span class="tag">WELCOME TO GOLDEN BITE</span>
+<h1>Where Every Bite Is Golden.</h1>
+<p>Discover delicious flavors, freshly prepared meals, and an unforgettable dining experience.</p>
+<a href="#menu" class="order">Explore Our Menu →</a>
 </div>
+</section>
 
 <section id="menu">
-  <div class="section-title">
-    <h2>Our Menu</h2>
-    <p>Discover our delicious dishes</p>
-  </div>
+<div class="container">
+<div class="section-title">
+<span>OUR SPECIALTIES</span>
+<h2>Discover Our Menu</h2>
+</div>
 
-  <div class="filters">
-    <button class="active" onclick="filterMenu('all',this)">All</button>
-    <button onclick="filterMenu('burger',this)">Burgers</button>
-    <button onclick="filterMenu('pizza',this)">Pizza</button>
-    <button onclick="filterMenu('drinks',this)">Drinks</button>
-  </div>
+<div class="filters">
+<button class="active" onclick="filterMenu('all',this)">All</button>
+<button onclick="filterMenu('burger',this)">Burgers</button>
+<button onclick="filterMenu('pizza',this)">Pizza</button>
+<button onclick="filterMenu('drink',this)">Drinks</button>
+</div>
 
-  <div class="menu">
+<div class="menu-grid">
 
-    <div class="food-card" data-category="burger">
-      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
-      <div class="food-info">
-        <h3>Classic Burger</h3>
-        <p>Fresh beef and delicious cheese.</p>
-        <div class="price">180 EGP</div>
-      </div>
-    </div>
+<div class="food-card" data-category="burger">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Classic burger">
+<div class="food-info">
+<h3>Classic Burger</h3>
+<p>Juicy beef, fresh lettuce and our special sauce.</p>
+<div class="food-bottom">
+<span class="price">180 EGP</span>
+<button class="small-btn" onclick="orderFood('Classic Burger')">Order</button>
+</div>
+</div>
+</div>
 
-    <div class="food-card" data-category="pizza">
-      <img src="https://images.unsplash.com/photo- pizza-placeholder" alt="Pizza" onerror="this.src='https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600'">
-      <div class="food-info">
-        <h3>Italian Pizza</h3>
-        <p>Fresh cheese and tomato sauce.</p>
-        <div class="price">220 EGP</div>
-      </div>
-    </div>
+<div class="food-card" data-category="pizza">
+<img src="https://images.unsplash.com/photo- pizza" alt="Italian pizza" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700'">
+<div class="food-info">
+<h3>Italian Pizza</h3>
+<p>Fresh mozzarella, tomato sauce and Italian herbs.</p>
+<div class="food-bottom">
+<span class="price">220 EGP</span>
+<button class="small-btn" onclick="orderFood('Italian Pizza')">Order</button>
+</div>
+</div>
+</div>
 
-    <div class="food-card" data-category="burger">
-      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600" alt="Double Burger">
-      <div class="food-info">
-        <h3>Double Burger</h3>
-        <p>Two beef patties and special sauce.</p>
-        <div class="price">250 EGP</div>
-      </div>
-    </div>
+<div class="food-card" data-category="burger">
+<img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=700" alt="Double burger">
+<div class="food-info">
+<h3>Double Burger</h3>
+<p>Double beef, melted cheese and fresh ingredients.</p>
+<div class="food-bottom">
+<span class="price">250 EGP</span>
+<button class="small-btn" onclick="orderFood('Double Burger')">Order</button>
+</div>
+</div>
+</div>
 
-    <div class="food-card" data-category="drinks">
-      <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600" alt="Fresh Juice">
-      <div class="food-info">
-        <h3>Fresh Juice</h3>
-        <p>Refreshing natural fruit juice.</p>
-        <div class="price">60 EGP</div>
-      </div>
-    </div>
+<div class="food-card" data-category="drink">
+<img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700" alt="Fresh juice">
+<div class="food-info">
+<h3>Fresh Juice</h3>
+<p>Refreshing freshly prepared seasonal juice.</p>
+<div class="food-bottom">
+<span class="price">60 EGP</span>
+<button class="small-btn" onclick="orderFood('Fresh Juice')">Order</button>
+</div>
+</div>
+</div>
 
-  </div>
+</div>
+</div>
 </section>
 
 <section class="about" id="about">
-  <div class="section-title">
-    <h2>About Us</h2>
-  </div>
-  <p>
-    Golden Bite is a sample restaurant website
-    designed to showcase delicious food and a
-    comfortable dining experience.
-  </p>
+<div class="container about-grid">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900" alt="Restaurant interior">
+<div class="about-text">
+<span class="tag">OUR STORY</span>
+<h2>More Than Just Food.</h2>
+<p>At Golden Bite, we believe great food brings people together. Every meal is prepared with care, quality ingredients and passion for unforgettable flavors.</p>
+</div>
+</div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="section-title">
-    <h2>Contact Us</h2>
-  </div>
-  <p>Ready for a delicious experience?</p>
-  <a class="btn" href="https://wa.me/201000000000">
-    Contact on WhatsApp
-  </a>
+<div class="container">
+<div class="section-title">
+<span>GET IN TOUCH</span>
+<h2>Ready For A Golden Bite?</h2>
+</div>
+<p>Have a question or want to place an order? Contact us on WhatsApp.</p>
+<button class="order" onclick="orderFood('General Inquiry')">Contact Us on WhatsApp</button>
+</div>
 </section>
+</main>
 
 <footer>
-  © 2026 Golden Bite. Demo website.
+<p>© 2026 <strong>Golden Bite</strong>. All Rights Reserved.</p>
+<p style="margin-top:8px">A Taste Worth Remembering.</p>
 </footer>
 
 <script>
-function filterMenu(category, button) {
-  const cards = document.querySelectorAll(".food-card");
+// Replace with the restaurant's WhatsApp number.
+// Use international format without + or spaces.
+const phone = "201000000000";
 
-  cards.forEach(card => {
-    card.style.display =
-      category === "all" ||
-      card.dataset.category === category
-      ? "block" : "none";
-  });
+function orderFood(item){
+ const message = encodeURIComponent("Hello Golden Bite! I want to order: " + item);
+ window.open("https://wa.me/" + phone + "?text=" + message,"_blank");
+}
 
-  document.querySelectorAll(".filters button")
-    .forEach(btn => btn.classList.remove("active"));
+function filterMenu(category,button){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 
-  button.classList.add("active");
+ document.querySelectorAll('.food-card').forEach(card=>{
+  card.style.display =
+  category === 'all' || card.dataset.category === category
+  ? 'block' : 'none';
+ });
 }
 </script>
 
