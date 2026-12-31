@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Bite | Restaurant</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: white;
+}
+
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #151515;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #d5ad60;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+nav a:hover {
+  color: #d5ad60;
+}
+
+.hero {
+  min-height: 520px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #101010 15%, #101010bb),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #d5ad60;
+}
+
+.hero p {
+  color: #ddd;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #d5ad60;
+  color: #111;
+  padding: 14px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 75px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  color: #d5ad60;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filters button {
+  background: #252525;
+  color: white;
+  border: 1px solid #555;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: #d5ad60;
+  color: #111;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.food-card {
+  background: #1d1d1d;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.food-card:hover {
+  transform: translateY(-6px);
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.food-info {
+  padding: 20px;
+}
+
+.food-info h3 {
+  margin-bottom: 10px;
+}
+
+.food-info p {
+  color: #bbb;
+  margin-bottom: 15px;
+}
+
+.price {
+  color: #d5ad60;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.about {
+  background: #191919;
+  text-align: center;
+  line-height: 2;
+}
+
+.about p {
+  max-width: 650px;
+  margin: auto;
+  color: #ccc;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: #ccc;
+  margin: 15px 0 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #080808;
+  color: #999;
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 430px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GOLDEN BITE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1>Enjoy The <span>Best Food</span></h1>
+    <p>
+      Delicious food, fresh ingredients and
+      unforgettable moments. Welcome to Golden Bite.
+    </p>
+    <a href="#menu" class="btn">Explore Menu</a>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="section-title">
+    <h2>Our Menu</h2>
+    <p>Discover our delicious dishes</p>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="filterMenu('all',this)">All</button>
+    <button onclick="filterMenu('burger',this)">Burgers</button>
+    <button onclick="filterMenu('pizza',this)">Pizza</button>
+    <button onclick="filterMenu('drinks',this)">Drinks</button>
+  </div>
+
+  <div class="menu">
+
+    <div class="food-card" data-category="burger">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+      <div class="food-info">
+        <h3>Classic Burger</h3>
+        <p>Fresh beef and delicious cheese.</p>
+        <div class="price">180 EGP</div>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="pizza">
+      <img src="https://images.unsplash.com/photo- pizza-placeholder" alt="Pizza" onerror="this.src='https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600'">
+      <div class="food-info">
+        <h3>Italian Pizza</h3>
+        <p>Fresh cheese and tomato sauce.</p>
+        <div class="price">220 EGP</div>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="burger">
+      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600" alt="Double Burger">
+      <div class="food-info">
+        <h3>Double Burger</h3>
+        <p>Two beef patties and special sauce.</p>
+        <div class="price">250 EGP</div>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="drinks">
+      <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600" alt="Fresh Juice">
+      <div class="food-info">
+        <h3>Fresh Juice</h3>
+        <p>Refreshing natural fruit juice.</p>
+        <div class="price">60 EGP</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>About Us</h2>
+  </div>
+  <p>
+    Golden Bite is a sample restaurant website
+    designed to showcase delicious food and a
+    comfortable dining experience.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>Contact Us</h2>
+  </div>
+  <p>Ready for a delicious experience?</p>
+  <a class="btn" href="https://wa.me/201000000000">
+    Contact on WhatsApp
+  </a>
+</section>
+
+<footer>
+  © 2026 Golden Bite. Demo website.
+</footer>
+
+<script>
+function filterMenu(category, button) {
+  const cards = document.querySelectorAll(".food-card");
+
+  cards.forEach(card => {
+    card.style.display =
+      category === "all" ||
+      card.dataset.category === category
+      ? "block" : "none";
+  });
+
+  document.querySelectorAll(".filters button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+}
+</script>
+
+</body>
+</html>
